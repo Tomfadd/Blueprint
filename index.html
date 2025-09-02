@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blueprint — Poem Graphic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a; /* deep navy */
+      --bg2:#071133; /* darker blue */
+      --card:#f8fbff; /* cream-ish */
+      --muted:#6b7280;
+      --accent:#7dd3fc; /* light cyan */
+      --gold:#ffd166;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 100%);color:var(--card);}
+    .stage{
+      min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px;
+      box-sizing:border-box;
+    }
+    .card{
+      width:min(920px,96%);background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));backdrop-filter: blur(6px);border-radius:20px;padding:40px 48px;box-shadow:0 12px 40px rgba(2,6,23,0.6);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.04);
+    }
+
+    /* decorative blueprint grid */
+    .card:before{
+      content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(125,211,252,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(125,211,252,0.03) 1px, transparent 1px);background-size:40px 40px,40px 40px;mix-blend-mode:overlay;pointer-events:none;}
+    .header{
+      display:flex;align-items:center;gap:18px;margin-bottom:18px;
+    }
+    .badge{
+      background:linear-gradient(135deg,var(--accent),var(--gold));padding:12px;border-radius:12px;color:#031225;font-weight:700;font-family:Playfair Display,serif;box-shadow:0 6px 18px rgba(125,211,252,0.08);
+    }
+    h1{font-family:Playfair Display, serif;font-size:22px;margin:0;color:var(--card);letter-spacing:0.3px}
+    p.lead{margin:0;color:rgba(255,255,255,0.85);font-size:13px}
+
+    .poem{
+      margin-top:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;
+    }
+    .stanza{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px dashed rgba(125,211,252,0.06);box-shadow: 0 8px 20px rgba(2,6,23,0.35);
+    }
+    .stanza h3{font-family:Playfair Display,serif;margin:0 0 8px 0;color:var(--accent);font-size:14px}
+    .stanza p{margin:0;color:rgba(248,251,255,0.95);line-height:1.6;font-size:15px}
+
+    /* last stanza spans full width */
+    .stanza.last{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;padding:26px;font-size:16px}
+
+    /* footer / blueprint notation */
+    .footer{display:flex;justify-content:space-between;align-items:center;margin-top:20px;color:var(--muted);font-size:13px}
+    .sig{font-family:Playfair Display,serif;color:var(--gold)}
+
+    /* responsive */
+    @media (max-width:720px){
+      .poem{grid-template-columns:1fr}
+      .card{padding:28px}
+      .badge{padding:10px}
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <article class="card" role="article" aria-label="Blueprint poem graphic">
+      <header class="header">
+        <div class="badge">Blueprint</div>
+        <div>
+          <h1>Design a life — a short poem</h1>
+        </div>
+      </header>
+
+      <section class="poem" aria-label="Poem verses">
+        <div class="stanza">
+          <h3>1</h3>
+          <p>I am weary of the endless turning,<br>
+          Of roads repeating, of fires still burning,<br>
+          Of dreams half-drawn on paper thin,<br>
+          But no strong hands to shape within.</p>
+        </div>
+
+        <div class="stanza">
+          <h3>2</h3>
+          <p>I need a designer with steady eyes,<br>
+          To sketch my tomorrow beneath the skies,<br>
+          To carve a plan where chaos bends,<br>
+          Where broken pieces find their ends.</p>
+        </div>
+
+        <div class="stanza">
+          <h3>3</h3>
+          <p>I long for a mentor, a guiding flame,<br>
+          To whisper courage, to call my name,<br>
+          To steady my steps when shadows loom,<br>
+          To light my way through the crowded gloom.</p>
+        </div>
+
+        <div class="stanza">
+          <h3>4</h3>
+          <p>And more than wisdom, I crave the steel—<br>
+          Discipline sharp, unbending, real.<br>
+          To build my walls, to guard my gate,<br>
+          To keep me true when I hesitate.</p>
+        </div>
+
+        <div class="stanza last">
+          <p>For I am clay still soft, undone,<br>
+          Waiting for shape beneath the sun.<br>
+          Tired of drifting, I lift my plea:<br>
+          Who will draw the blueprint of me?</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="meta">Designed by Tomfadd</div>
+        <div class="sig">— Tomfadd</div>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
